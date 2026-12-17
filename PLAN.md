@@ -18,7 +18,7 @@ solution.
 
 ## Partie 0 : préparer le terrain
 
-### - [ ] Étape 0 : les outils et un premier « Hello »
+### - [x] Étape 0 : les outils et un premier « Hello »
 
 **Objectif** : avoir un poste prêt, et un backend Spring Boot qui répond.
 
@@ -26,7 +26,8 @@ solution.
 qui renvoie un message en JSON.
 
 **C'est fini quand**
-- `java -version` affiche 21, `node -v` affiche 22 ou plus, `docker version` répond.
+- Le projet cible Java 21 (`java.version` dans `pom.xml`) et le JDK utilisé est en 21 ou plus
+  (`./mvnw -v`), `node -v` affiche 22 ou plus, `docker version` répond.
 - `./mvnw spring-boot:run` démarre le backend sans erreur.
 - `curl http://localhost:8081/api/hello` renvoie ton message en JSON (ex. `{"message":"..."}`).
 
