@@ -1,3 +1,40 @@
+# Fins de ligne : le dépôt stocke tout en LF.
+# Git détecte lui-même les fichiers texte et les convertit à l'enregistrement,
+# ce qui évite les fichiers "modifiés" alors que seules les fins de ligne changent
+# (CRLF sous Windows, LF ailleurs).
+* text=auto
+
+# Fichiers texte du projet, déclarés explicitement
+*.java       text diff=java
+*.kt         text
+*.xml        text
+*.yaml       text
+*.yml        text
+*.properties text
+*.json       text
+*.md         text
+*.html       text diff=html
+*.css        text diff=css
+*.js         text
+*.ts         text
+*.vue        text
+*.sql        text
+
 # Les scripts shell sont exécutés dans des conteneurs Linux : fins de ligne LF obligatoires,
 # même si le dépôt est cloné sous Windows.
-*.sh text eol=lf
+*.sh    text eol=lf
+# Les scripts Windows ont besoin de CRLF.
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+
+# Fichiers binaires : jamais de conversion ni de diff texte
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.mp4   binary
+*.webm  binary
+*.jar   binary
+*.zip   binary
